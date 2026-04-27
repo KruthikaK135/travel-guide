@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Personal Travel Companion</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Top navigation similar to PDF -->
+  <header class="top-nav">
+    <div class="top-left">
+      <div class="logo-box"></div>
+      <div class="brand-title">Travel Companion</div>
+    </div>
+    <div class="top-center">Personal Travel Companion</div>
+    <div class="top-right">
+      <div class="nav-link" onclick="scrollToSection('home')">Home</div>
+      <div class="nav-link" onclick="scrollToSection('chat')">Chat</div>
+      <div class="nav-link" onclick="scrollToSection('trip')">Trip Planner</div>
+      <div class="nav-pill">About</div>
+      <div class="nav-icon-circle"></div>
+    </div>
+  </header>
+
+  <!-- HOME SECTION -->
+  <section id="home" class="section">
+    <div class="hero">
+      <div class="hero-subtitle">Your AI-powered travel buddy</div>
+      <div class="hero-title">Personal Travel Companion</div>
+      <div class="hero-text">
+        Explore hotels, flights, food spots, travel suggestions, and custom itineraries powered by AI.
+        Your perfect journey starts here.
+      </div>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="scrollToSection('chat')">Start Chatting</button>
+        <button class="btn-secondary" onclick="scrollToSection('trip')">Learn More</button>
+      </div>
+    </div>
+
+    <div class="browse-title">Browse by Category</div>
+    <div class="browse-subtitle">Choose your travel style.</div>
+
+    <div class="category-grid">
+      <div class="cat-card cat-beach" onclick="quickCategory('Beaches')">Beaches</div>
+      <div class="cat-card cat-mountain" onclick="quickCategory('Mountains')">Mountains</div>
+      <div class="cat-card cat-heritage" onclick="quickCategory('Heritage destinations')">Heritage</div>
+      <div class="cat-card cat-adventure" onclick="quickCategory('Adventure activities and places')">Adventure</div>
+      <div class="cat-card cat-food" onclick="quickCategory('Best food spots and local cuisine')">Food Spots</div>
+      <div class="cat-card cat-road" onclick="quickCategory('Beautiful road trips to explore')">Road Trips</div>
+      <div class="cat-card cat-weekend" onclick="quickCategory('Weekend getaways near me')">Weekend Getaways</div>
+      <div class="cat-card cat-city" onclick="quickCategory('City breaks and short urban trips')">City Breaks</div>
+    </div>
+  </section>
+
+  <!-- CHAT SECTION -->
+  <section id="chat" class="section">
+    <div class="chat-wrap">
+      <div class="section-heading">Chat</div>
+      <div class="section-title-main">Travel Companion Chatbot</div>
+
+      <div class="chat-card">
+        <div class="chat-card-title">Welcome to Travel Companion</div>
+        <div class="chat-card-text">
+          Ask me anything about travel, hotels, flights, food, itineraries, and more!
+        </div>
+
+        <div class="chat-top-row">
+          <div>Voice & Image Controls</div>
+          <div class="chat-top-right">
+            <button id="voiceInputBtn" class="chat-mini-btn">🎤 Speak</button>
+            <button id="voiceToggleBtn" class="chat-mini-btn">🔊 Voice: Off</button>
+          </div>
+        </div>
+
+        <div class="chat-card-buttons">
+          <button class="chat-tag-btn" data-msg="Suggest some beautiful beaches to visit">
+            Beaches
+          </button>
+          <button class="chat-tag-btn" data-msg="Best mountain destinations for a 3 day trip">
+            Mountains
+          </button>
+          <button class="chat-tag-btn" data-msg="Local food recommendations in popular cities">
+            Food
+          </button>
+          <button class="chat-tag-btn" data-msg="Budget travel tips for students">
+            Budget Tips
+          </button>
+        </div>
+
+        <!-- Image upload right inside chat row -->
+        <div class="image-upload-row">
+          <label class="upload-label">
+            📷 Upload
+            <input type="file" id="imageInput" accept="image/*">
+          </label>
+          <input
+            id="imageQuestion"
+            class="image-question-input"
+            placeholder="Ask something about the uploaded image..."
+          />
+          <button id="imageAskBtn" class="chat-mini-btn">Ask About Image</button>
+        </div>
+
+        <!-- Chat messages -->
+        <div id="chatWindow" class="chat-window">
+          <div class="chat-message bot">
+            <div class="chat-bubble bot">
+              Hi! I’m your personal travel companion. Ask me about places, food, hotels, flights or trip planning.
+            </div>
+          </div>
+        </div>
+
+        <!-- Input row with voice + send -->
+        <div class="chat-input-row">
+          <input
+            id="chatInput"
+            class="chat-input"
+            placeholder='Ask anything... e.g. "images of Goa", "best cafes in Manali"'/>
+          <button id="chatSendBtn" class="chat-send-btn">Send</button>
+        </div>
+
+        <!-- Images returned by Unsplash -->
+        <div id="chatImagesEmpty" class="chat-images-empty">
+          When you ask about a place (e.g. "images of Goa"), destination photos will appear here.
+        </div>
+        <div id="chatImages" class="chat-images"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRIP PLANNER SECTION -->
+  <section id="trip" class="section">
+    <div class="trip-container">
+      <div class="trip-card">
+        <div class="trip-title">Plan Your Perfect Trip</div>
+
+        <div class="trip-row">
+          <label class="trip-label">Starting From</label>
+          <input id="tripFrom" class="trip-input" placeholder="e.g., Bengaluru, India" />
+        </div>
+
+        <div class="trip-row">
+          <label class="trip-label">Destination</label>
+          <input id="tripTo" class="trip-input" placeholder="e.g., Goa, India" />
+        </div>
+
+        <div class="trip-inline-row">
+          <div>
+            <label class="trip-label">Start Date</label>
+            <input id="tripStart" class="trip-input" placeholder="dd-mm-yyyy" />
+          </div>
+          <div>
+            <label class="trip-label">End Date</label>
+            <input id="tripEnd" class="trip-input" placeholder="dd-mm-yyyy" />
+          </div>
+        </div>
+
+        <div class="trip-row">
+          <label class="trip-label">Number of Travelers</label>
+          <input id="tripPeople" class="trip-input" type="number" min="1" value="2" />
+        </div>
+
+        <div class="trip-row">
+          <label class="trip-label">Budget (Optional)</label>
+          <input id="tripBudget" class="trip-input" placeholder="e.g., ₹25,000" />
+        </div>
+
+        <button class="trip-button" onclick="generateTripPlan()">
+          Plan My Trip
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER SECTION -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-title">Personal Travel Companion</div>
+        <div class="footer-sub">
+          Your AI-powered travel guide for hotels, flights, food, and unforgettable experiences.
+          Get personalised itineraries, budget tips, and destination ideas in seconds.
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Guide Links</div>
+        <div class="footer-link" onclick="scrollToSection('home')">Home</div>
+        <div class="footer-link" onclick="scrollToSection('chat')">Chat</div>
+        <div class="footer-link" onclick="scrollToSection('trip')">Trip Planner</div>
+      </div>
+      <div>
+        <div class="footer-heading">Resources</div>
+        <div class="footer-link">FAQ</div>
+        <div class="footer-link">Support</div>
+        <div class="footer-link">Privacy</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
