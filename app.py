@@ -13,8 +13,8 @@ from langdetect import detect
 
 
 # ---------------- CONFIGURE YOUR API KEYS ----------------
-GEMINI_API_KEY = "AIzaSyANvQNJar7tS0xa1bh4jLWMFf1Oc5qgAe0"
-UNSPLASH_ACCESS_KEY = "0mcDdnBerq6Nrw40m1A5y3YROA0np8Kfk8Q33K_sKAU"
+GEMINI_API_KEY = "your_api_key"
+UNSPLASH_ACCESS_KEY = "your_api_key"
 # ---------------------------------------------------------
 
 
